@@ -137,8 +137,11 @@ public class CreateModule extends CreateModuleAbstract {
 
     protected Block makeWindow(MetalType metalType) {
         return new WindowBlock(Utils.copyPropertySafe(Blocks.GLASS)
-                .isValidSpawn((s, l, ps, t) -> false).isRedstoneConductor((s, l, ps) -> false)
-                .isSuffocating((s, l, ps) -> false).isViewBlocking((s, l, ps) -> false), false);
+                .isValidSpawn((s, l, ps, t) -> false)
+                .isRedstoneConductor((s, l, ps) -> false)
+                .isSuffocating((s, l, ps) -> false)
+                .isViewBlocking((s, l, ps) -> false),
+                false);
     }
 
     protected Block makeConnectedGlassPaneBlock(MetalType metalType) {
@@ -160,7 +163,7 @@ public class CreateModule extends CreateModuleAbstract {
         return ValveHandleBlock.copper(Utils.copyPropertySafe(metalType.block));
     }
 
-    //!! ─────────────────────────────────────────────────────────────────────────────────
+    //!! ────────────────────────────────────────────────────────────────────────────────────────────────────────── !!\\
 
     @Override
     @OnlyIn(Dist.CLIENT)
@@ -170,6 +173,10 @@ public class CreateModule extends CreateModuleAbstract {
         event.register(table_cloth.getTile(TableClothBlockEntity.class), TableClothRenderer::new);
         event.register(door.getTile(SlidingDoorBlockEntity.class), SlidingDoorRenderer::new);
     }
+
+    //      ┌──────────────────────────────────────────────────────────┐
+    //      │                          onMod                           │
+    //      └──────────────────────────────────────────────────────────┘
 
     @Override
     public void onModSetup() {
@@ -189,6 +196,10 @@ public class CreateModule extends CreateModuleAbstract {
         );
 
     }
+
+    //      ┌──────────────────────────────────────────────────────────┐
+    //      │                          Client                          │
+    //      └──────────────────────────────────────────────────────────┘
 
     @Override
     public void onClientInit() {
